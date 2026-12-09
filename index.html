@@ -258,6 +258,17 @@ footer span{font-size:13px;color:var(--white-50)}
 @keyframes fadeSlide{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
 
 .big-num{transition:transform .1s linear}
+
+.flow-grid{display:flex;flex-direction:column;gap:0;position:relative;padding-left:32px}
+.flow-grid::before{content:'';position:absolute;left:15px;top:0;bottom:0;width:2px;background:var(--yellow-20)}
+.flow-step{position:relative;padding:24px 28px;background:var(--black-700);border:1px solid var(--white-10);border-radius:var(--radius-l);margin-bottom:16px;transition:all .3s var(--ease)}
+.flow-step:hover{border-color:var(--yellow-20);transform:translateX(4px)}
+.flow-step::before{content:'';position:absolute;left:-25px;top:50%;transform:translateY(-50%);width:12px;height:12px;border-radius:50%;background:var(--yellow);border:3px solid var(--black)}
+.flow-step b{display:block;font-family:var(--font-display);font-size:18px;color:var(--white);margin-bottom:4px}
+.flow-step>span{display:block;font-size:14px;color:var(--white-70)}
+.flow-ds{display:flex;gap:8px;margin-top:12px}
+.flow-ds span{font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;padding:4px 10px;border-radius:var(--radius-s);background:var(--yellow-10);color:var(--yellow);font-weight:600}
+@media(max-width:768px){.flow-grid{padding-left:24px}.flow-step::before{left:-17px;width:10px;height:10px}}
 </style>
 
 <svg style="display:none">
@@ -284,7 +295,7 @@ footer span{font-size:13px;color:var(--white-50)}
    <a href="#analisis">Análisis</a>
    <a href="#fuentes">Fuentes</a>
    <a href="#esquema">Esquema</a>
-   <a href="#checklist">Checklist</a>
+   <a href="#checklist">Repaso</a>
   </nav>
  </div>
 </header>
@@ -850,49 +861,37 @@ FUENTES IDENTIFICADAS:
  </div>
 </section>
 
-<section class="sec" id="checklist">
+<section class="sec sec-alt" id="checklist">
  <div class="wrap">
   <div class="sec-head reveal">
-   <div class="num">Sección 07 · Checklist</div>
-   <h2>Checklist de <em>actuaciones</em></h2>
-   <p class="lead">Verificá cada paso antes de dar por terminado el trabajo. La IA asiste, pero la responsabilidad profesional es tuya.</p>
+   <div class="num">Sección 07 · Repaso</div>
+   <h2>El flujo completo y <em>dónde entra tu criterio</em></h2>
   </div>
-  <div class="card-grid reveal stagger">
-   <div class="card">
-    <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></div>
-    <div class="card-tag">Paso 01</div>
-    <h3>Transcribir la resolución</h3>
-    <p>Usá el prompt de transcripción con la foto de la sentencia. Revisá que el texto sea fiel al original.</p>
+  <div class="flow-grid reveal stagger">
+   <div class="flow-step">
+    <b>Automatización</b>
+    <span>Transcribir el resumen de la sentencia.</span>
+    <div class="flow-ds"><span>D1</span><span>D4</span></div>
    </div>
-   <div class="card">
-    <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></div>
-    <div class="card-tag">Paso 02</div>
-    <h3>Identificar agravios</h3>
-    <p>Corré el prompt de análisis con la transcripción. Verificá que cada agravio tenga sustento en el texto.</p>
+   <div class="flow-step">
+    <b>Augmentación</b>
+    <span>Detectar y seleccionar agravios.</span>
+    <div class="flow-ds"><span>D2</span><span>D3</span></div>
    </div>
-   <div class="card">
-    <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></div>
-    <div class="card-tag">Paso 03</div>
-    <h3>Buscar fuentes y precedentes</h3>
-    <p>Usá el prompt de búsqueda de fuentes. Verificá que las citas sean reales: buscalas en bases oficiales.</p>
+   <div class="flow-step">
+    <b>Agencia</b>
+    <span>Buscar y verificar fuentes oficiales.</span>
+    <div class="flow-ds"><span>D2</span><span>D4</span></div>
    </div>
-   <div class="card">
-    <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></div>
-    <div class="card-tag">Paso 04</div>
-    <h3>Armar el esquema del recurso</h3>
-    <p>Generá el esquema con el prompt correspondiente. Revisá la estructura y el orden de prioridad de los agravios.</p>
+   <div class="flow-step">
+    <b>Esquema</b>
+    <span>Armar el esquema del recurso.</span>
+    <div class="flow-ds"><span>D2</span><span>D3</span></div>
    </div>
-   <div class="card">
-    <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></div>
-    <div class="card-tag">Paso 05</div>
-    <h3>Redactar el escrito</h3>
-    <p>Escribí el recurso vos. El esquema es una guía, no un producto final. El criterio estratégico es tuyo.</p>
-   </div>
-   <div class="card">
-    <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></div>
-    <div class="card-tag">Paso 06</div>
-    <h3>Revisión final</h3>
-    <p>Verificá citas, chequeá normas vigentes, revisá coherencia argumental y confirmá que no haya datos inventados por la IA.</p>
+   <div class="flow-step">
+    <b>Escrito</b>
+    <span>Redactarlo vos, con criterio propio.</span>
+    <div class="flow-ds"><span>D3</span><span>D4</span></div>
    </div>
   </div>
  </div>
