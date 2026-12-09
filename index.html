@@ -284,6 +284,7 @@ footer span{font-size:13px;color:var(--white-50)}
    <a href="#analisis">Análisis</a>
    <a href="#fuentes">Fuentes</a>
    <a href="#esquema">Esquema</a>
+   <a href="#checklist">Checklist</a>
   </nav>
  </div>
 </header>
@@ -381,6 +382,26 @@ footer span{font-size:13px;color:var(--white-50)}
    <h2>Del papel al <em>esquema de trabajo</em></h2>
    <p class="lead">La IA automatiza una tarea —transcribir— y vos solo revisás el resultado. Esa síntesis queda como parámetro para los pasos siguientes.</p>
   </div>
+  <div class="prompt-block reveal" id="prompt-transcripcion">
+   <div class="prompt-header" onclick="toggleBlock(this.parentElement)">
+    <span class="prompt-tag">Prompt</span>
+    <h4>Transcripción de imagen — Automatización</h4>
+    <button class="prompt-toggle"><svg width="20" height="20"><use href="#i-chevron"/></svg></button>
+   </div>
+   <div class="prompt-body">
+    <div class="prompt-desc">
+     <h5>¿Cómo usar este prompt?</h5>
+     <p>Copiá el prompt, pegalo en el chat de la IA y adjuntá la foto de la resolución manuscrita. La IA te devuelve el texto transcripto, ordenado en secciones.</p>
+    </div>
+    <div class="prompt-text-wrap">
+     <button class="copy-btn" onclick="copyPrompt(this)">Copiar</button>
+     <div class="prompt-text">Transcribí fielmente el texto de la imagen adjunta en un documento ordenado en secciones.
+
+No resumas, no interpretes y no completes. Si una palabra es ilegible, marcala como [ilegible].</div>
+    </div>
+   </div>
+  </div>
+
   <div class="photo-grid reveal">
    <div class="photo-card" onclick="openLightbox('img/nota1.jpg')">
     <img src="img/nota1.jpg" alt="Notas manuscritas del resumen de sentencia — página 1" loading="lazy">
@@ -824,6 +845,54 @@ FUENTES IDENTIFICADAS:
     <h4 class="analysis-sub">4. <em>Cierre</em> argumental</h4>
     <p class="analysis-text">Para cerrar cada agravio, explicar qué fundamento de la condena pierde sustento si se corrige el error. Después, abordar su efecto conjunto: si subsiste prueba suficiente e independiente del razonamiento estereotipado, o si las deficiencias impiden sostener la responsabilidad.</p>
     <p class="analysis-text">En el petitorio, vincular el remedio con esa demostración: la absolución requiere fundamentar por qué corresponde resolver favorablemente el fondo.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="checklist">
+ <div class="wrap">
+  <div class="sec-head reveal">
+   <div class="num">Sección 07 · Checklist</div>
+   <h2>Checklist de <em>actuaciones</em></h2>
+   <p class="lead">Verificá cada paso antes de dar por terminado el trabajo. La IA asiste, pero la responsabilidad profesional es tuya.</p>
+  </div>
+  <div class="card-grid reveal stagger">
+   <div class="card">
+    <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></div>
+    <div class="card-tag">Paso 01</div>
+    <h3>Transcribir la resolución</h3>
+    <p>Usá el prompt de transcripción con la foto de la sentencia. Revisá que el texto sea fiel al original.</p>
+   </div>
+   <div class="card">
+    <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></div>
+    <div class="card-tag">Paso 02</div>
+    <h3>Identificar agravios</h3>
+    <p>Corré el prompt de análisis con la transcripción. Verificá que cada agravio tenga sustento en el texto.</p>
+   </div>
+   <div class="card">
+    <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></div>
+    <div class="card-tag">Paso 03</div>
+    <h3>Buscar fuentes y precedentes</h3>
+    <p>Usá el prompt de búsqueda de fuentes. Verificá que las citas sean reales: buscalas en bases oficiales.</p>
+   </div>
+   <div class="card">
+    <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></div>
+    <div class="card-tag">Paso 04</div>
+    <h3>Armar el esquema del recurso</h3>
+    <p>Generá el esquema con el prompt correspondiente. Revisá la estructura y el orden de prioridad de los agravios.</p>
+   </div>
+   <div class="card">
+    <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></div>
+    <div class="card-tag">Paso 05</div>
+    <h3>Redactar el escrito</h3>
+    <p>Escribí el recurso vos. El esquema es una guía, no un producto final. El criterio estratégico es tuyo.</p>
+   </div>
+   <div class="card">
+    <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></div>
+    <div class="card-tag">Paso 06</div>
+    <h3>Revisión final</h3>
+    <p>Verificá citas, chequeá normas vigentes, revisá coherencia argumental y confirmá que no haya datos inventados por la IA.</p>
    </div>
   </div>
  </div>
