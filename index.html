@@ -1,0 +1,816 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Elaboración de recursos con IA — Darío Navarro</title>
+<meta name="description" content="Taller práctico: elaboración de recursos judiciales con colaboración de inteligencia artificial.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+--black:#000000;--black-900:#0A0A0A;--black-800:#111111;--black-700:#1A1A1A;--black-600:#222222;--black-500:#333333;
+--white:#FFFFFF;--white-90:rgba(255,255,255,.9);--white-70:rgba(255,255,255,.7);--white-50:rgba(255,255,255,.5);--white-20:rgba(255,255,255,.2);--white-10:rgba(255,255,255,.1);--white-05:rgba(255,255,255,.05);
+--yellow:#FFD600;--yellow-light:#FFE566;--yellow-dark:#CCB000;--yellow-10:rgba(255,214,0,.1);--yellow-20:rgba(255,214,0,.2);
+--success:#2ECC71;--danger:#E74C3C;--info:#3498DB;
+--font-display:'Space Grotesk',system-ui,sans-serif;
+--font-sans:'Inter',system-ui,sans-serif;
+--font-mono:'JetBrains Mono',monospace;
+--container:1140px;--container-text:720px;
+--radius-s:4px;--radius-m:8px;--radius-l:16px;--radius-xl:24px;
+--shadow-glow:0 0 40px rgba(255,214,0,.15);
+--ease:cubic-bezier(.2,.7,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--black);color:var(--white-90);font-family:var(--font-sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--yellow);text-underline-offset:3px;text-decoration-thickness:1px;transition:color .2s}
+a:hover{color:var(--yellow-light)}
+::selection{background:var(--yellow);color:var(--black)}
+:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
+img{max-width:100%;display:block}
+.wrap{max-width:var(--container);margin:0 auto;padding:0 24px}
+.text-col{max-width:var(--container-text)}
+
+h1,h2,h3,h4{font-family:var(--font-display);font-weight:700;color:var(--white);margin:0;letter-spacing:-.02em}
+h1{font-size:clamp(40px,7vw,80px);line-height:1.05;font-weight:900}
+h2{font-size:clamp(32px,5vw,56px);line-height:1.08}
+h3{font-size:clamp(22px,3vw,28px);line-height:1.2}
+h1 em,h2 em{color:var(--yellow);font-style:normal}
+p{margin:0 0 14px}
+.lead{font-size:18px;line-height:1.65;color:var(--white-70)}
+.overline{font-family:var(--font-mono);font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--yellow)}
+
+.logo{display:inline-flex;align-items:center;gap:0;font-family:var(--font-display);font-weight:700;font-size:15px;letter-spacing:-.02em;color:var(--white)}
+.logo .dot{color:var(--yellow);animation:pulse-dot 1.4s ease-in-out infinite}
+@keyframes pulse-dot{0%,100%{opacity:1}50%{opacity:.2}}
+.logo-lg{font-size:13px;letter-spacing:.02em}
+
+header.top{position:sticky;top:0;z-index:50;background:rgba(0,0,0,.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--white-10)}
+header.top .wrap{display:flex;align-items:center;gap:20px;height:64px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--white)}
+.brand-text b{display:block;line-height:1.1;font-family:var(--font-display);font-weight:700;font-size:16px}
+.brand-text span{font-family:var(--font-mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--yellow)}
+nav.links{margin-left:auto;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+nav.links::-webkit-scrollbar{display:none}
+nav.links a{font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--white-50);padding:8px 10px;border-radius:var(--radius-s);white-space:nowrap;transition:all .15s}
+nav.links a:hover{background:var(--white-10);color:var(--white)}
+nav.links a.on{color:var(--yellow);background:var(--yellow-10)}
+
+.btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-display);font-weight:600;font-size:15px;text-decoration:none;padding:14px 32px;border-radius:var(--radius-l);transition:all .25s var(--ease);cursor:pointer;border:none}
+.btn-primary{background:var(--yellow);color:var(--black);box-shadow:0 0 0 0 var(--yellow)}
+.btn-primary:hover{background:var(--yellow-light);color:var(--black);box-shadow:var(--shadow-glow);transform:translateY(-2px)}
+.btn-outline{background:transparent;color:var(--white);border:2px solid var(--white-20)}
+.btn-outline:hover{border-color:var(--yellow);color:var(--yellow);transform:translateY(-2px)}
+.btn svg{width:18px;height:18px}
+
+.hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;padding:120px 0 80px}
+.hero::before{content:'';position:absolute;top:-20%;right:-10%;width:600px;height:600px;background:radial-gradient(circle,var(--yellow-20) 0%,transparent 70%);pointer-events:none}
+.hero .big-num{position:absolute;top:50%;right:5%;transform:translateY(-50%);font-family:var(--font-display);font-weight:900;font-size:clamp(200px,30vw,400px);color:var(--yellow);opacity:.12;line-height:1;pointer-events:none;user-select:none}
+.hero-content{position:relative;z-index:1;max-width:800px}
+.hero-content .overline{margin-bottom:20px;display:block}
+.hero-content h1{margin-bottom:24px}
+.hero-content .lead{margin-bottom:32px;max-width:600px}
+.hero-buttons{display:flex;gap:16px;flex-wrap:wrap}
+.hero-meta{margin-top:48px;display:flex;gap:24px;flex-wrap:wrap}
+.hero-meta .chip{font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--white-50);padding:6px 14px;border:1px solid var(--white-10);border-radius:var(--radius-s)}
+
+.sec{padding:100px 0;border-top:1px solid var(--white-10)}
+.sec-alt{background:var(--black-900)}
+.sec-head{margin-bottom:64px}
+.sec-head .num{font-family:var(--font-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--yellow);margin-bottom:16px}
+.sec-head h2{margin-bottom:20px}
+.sec-head .lead{max-width:640px}
+
+.card{background:var(--black-700);border:1px solid var(--white-10);border-radius:var(--radius-l);padding:32px;transition:all .3s var(--ease)}
+.card:hover{border-color:var(--yellow-20);box-shadow:var(--shadow-glow)}
+.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+.card h3{margin-bottom:12px}
+.card p{color:var(--white-70);font-size:15px}
+.card-icon{width:48px;height:48px;border-radius:var(--radius-m);background:var(--yellow-10);display:flex;align-items:center;justify-content:center;margin-bottom:20px;color:var(--yellow);font-size:24px}
+.card-tag{font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--yellow);margin-bottom:8px}
+
+.habits{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:48px}
+.habit{display:flex;align-items:center;gap:14px;padding:18px 22px;background:var(--black-600);border:1px solid var(--white-10);border-radius:var(--radius-l);transition:all .25s}
+.habit:hover{border-color:var(--yellow);transform:translateY(-2px)}
+.habit-num{font-family:var(--font-display);font-weight:800;font-size:28px;color:var(--yellow);line-height:1;min-width:36px}
+.habit-text{font-weight:600;font-size:15px}
+.habit-text span{display:block;font-weight:400;font-size:13px;color:var(--white-50);margin-top:2px}
+
+.case-card{background:linear-gradient(135deg,var(--black-700),var(--black-800));border:1px solid var(--white-10);border-radius:var(--radius-xl);padding:48px;position:relative;overflow:hidden}
+.case-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--yellow),var(--yellow-dark))}
+.case-card h3{margin-bottom:16px}
+.case-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;margin-top:32px}
+.fact{padding:16px;background:var(--white-05);border-radius:var(--radius-m)}
+.fact-label{font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--yellow);margin-bottom:4px}
+.fact-value{font-weight:600;font-size:15px}
+
+.photo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;margin-top:32px}
+.photo-card{position:relative;border-radius:var(--radius-l);overflow:hidden;cursor:pointer;border:1px solid var(--white-10);transition:all .3s}
+.photo-card:hover{border-color:var(--yellow);transform:scale(1.02)}
+.photo-card img{width:100%;height:auto;display:block}
+.photo-card .photo-label{position:absolute;bottom:0;left:0;right:0;padding:16px;background:linear-gradient(transparent,rgba(0,0,0,.85));font-family:var(--font-mono);font-size:12px;color:var(--white-70)}
+
+.lightbox{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.95);display:none;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+.lightbox.open{display:flex}
+.lightbox img{max-width:90vw;max-height:90vh;border-radius:var(--radius-m);object-fit:contain}
+.lightbox-close{position:absolute;top:20px;right:24px;color:var(--white);font-size:32px;cursor:pointer;background:none;border:none;font-family:var(--font-sans);z-index:101}
+
+.prompt-block{background:var(--black-800);border:1px solid var(--white-10);border-radius:var(--radius-l);overflow:hidden;margin-bottom:24px}
+.prompt-header{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;background:var(--black-700);border-bottom:1px solid var(--white-10);cursor:pointer;gap:12px}
+.prompt-header h4{flex:1;font-size:16px;margin:0}
+.prompt-header .prompt-tag{font-family:var(--font-mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:var(--radius-s);background:var(--yellow-10);color:var(--yellow);flex-shrink:0}
+.prompt-toggle{color:var(--white-50);transition:transform .3s;font-size:20px;background:none;border:none;cursor:pointer;flex-shrink:0}
+.prompt-block.open .prompt-toggle{transform:rotate(180deg)}
+.prompt-body{padding:0;max-height:0;overflow:hidden;transition:max-height .4s var(--ease),padding .4s}
+.prompt-block.open .prompt-body{padding:24px;max-height:5000px}
+.prompt-desc{margin-bottom:20px;padding:16px;background:var(--white-05);border-radius:var(--radius-m);border-left:3px solid var(--yellow)}
+.prompt-desc h5{font-family:var(--font-display);font-size:15px;color:var(--yellow);margin:0 0 8px;font-weight:600}
+.prompt-desc p,.prompt-desc ul{font-size:14px;color:var(--white-70);margin:0}
+.prompt-desc ul{padding-left:18px;margin-top:8px}
+.prompt-desc li{margin-bottom:4px}
+.prompt-text{background:var(--black-900);border:1px solid var(--white-10);border-radius:var(--radius-m);padding:20px;font-family:var(--font-mono);font-size:13px;line-height:1.7;color:var(--white-70);white-space:pre-wrap;position:relative;max-height:400px;overflow-y:auto}
+.copy-btn{position:absolute;top:12px;right:12px;background:var(--yellow);color:var(--black);border:none;padding:8px 16px;border-radius:var(--radius-s);font-family:var(--font-mono);font-size:12px;font-weight:600;cursor:pointer;transition:all .2s;z-index:2}
+.copy-btn:hover{background:var(--yellow-light);transform:scale(1.05)}
+.copy-btn.copied{background:var(--success);color:var(--white)}
+.prompt-text-wrap{position:relative}
+
+.analysis-block{background:var(--black-800);border:1px solid var(--white-10);border-radius:var(--radius-l);overflow:hidden;margin-top:32px}
+.analysis-header{padding:20px 24px;background:var(--black-700);border-bottom:1px solid var(--white-10);cursor:pointer;display:flex;align-items:center;gap:12px}
+.analysis-header h4{flex:1;font-size:16px;margin:0}
+.analysis-body{padding:0;max-height:0;overflow:hidden;transition:max-height .4s var(--ease),padding .4s}
+.analysis-block.open .analysis-body{padding:24px;max-height:20000px}
+.analysis-block.open .prompt-toggle{transform:rotate(180deg)}
+.analysis-table{width:100%;border-collapse:collapse;font-size:14px;margin:16px 0}
+.analysis-table th{text-align:left;padding:12px;background:var(--black-700);color:var(--yellow);font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;border-bottom:2px solid var(--yellow-20)}
+.analysis-table td{padding:12px;border-bottom:1px solid var(--white-05);color:var(--white-70);vertical-align:top}
+.analysis-table tr:hover td{background:var(--white-05)}
+.analysis-sub{margin:24px 0 12px;font-family:var(--font-display);font-size:18px;color:var(--white);font-weight:600}
+.analysis-sub em{color:var(--yellow);font-style:normal}
+.analysis-text{color:var(--white-70);font-size:15px;line-height:1.7}
+.analysis-text strong{color:var(--white)}
+.analysis-quote{padding:16px 20px;border-left:3px solid var(--yellow);background:var(--white-05);border-radius:0 var(--radius-m) var(--radius-m) 0;margin:12px 0;font-style:italic;color:var(--white-70)}
+.badge-strong{display:inline-block;padding:2px 8px;border-radius:var(--radius-s);background:rgba(46,204,113,.2);color:var(--success);font-size:12px;font-weight:600}
+.badge-dep{display:inline-block;padding:2px 8px;border-radius:var(--radius-s);background:var(--yellow-20);color:var(--yellow);font-size:12px;font-weight:600}
+
+.esquema-block{background:var(--black-800);border:1px solid var(--white-10);border-radius:var(--radius-l);overflow:hidden;margin-top:32px}
+.esquema-header{padding:20px 24px;background:var(--black-700);border-bottom:1px solid var(--white-10);cursor:pointer;display:flex;align-items:center;gap:12px}
+.esquema-header h4{flex:1;font-size:16px;margin:0}
+.esquema-body{padding:0;max-height:0;overflow:hidden;transition:max-height .4s var(--ease),padding .4s}
+.esquema-block.open .esquema-body{padding:24px;max-height:30000px}
+.esquema-block.open .prompt-toggle{transform:rotate(180deg)}
+.agravio{margin:20px 0;padding:24px;background:var(--white-05);border-radius:var(--radius-l);border-left:3px solid var(--yellow)}
+.agravio h5{font-family:var(--font-display);font-size:16px;color:var(--yellow);margin:0 0 12px;font-weight:600}
+.agravio p{font-size:14px;color:var(--white-70);line-height:1.6}
+.agravio .pasaje{font-family:var(--font-mono);font-size:13px;color:var(--white-50);padding:8px 12px;background:var(--black-900);border-radius:var(--radius-s);margin:8px 0;display:block}
+.agravio .frase{font-style:italic;color:var(--yellow-light);border-left:2px solid var(--yellow);padding-left:12px;margin-top:12px;display:block}
+
+.closing{padding:120px 0;text-align:center;position:relative}
+.closing::before{content:'';position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:400px;height:400px;background:radial-gradient(circle,var(--yellow-10) 0%,transparent 70%);pointer-events:none}
+.closing h2{margin-bottom:16px}
+.closing .lead{max-width:500px;margin:0 auto 32px}
+
+footer{padding:32px 0;border-top:1px solid var(--white-10);text-align:center}
+footer .wrap{display:flex;flex-direction:column;gap:8px;align-items:center}
+footer span{font-size:13px;color:var(--white-50)}
+
+.scroll-top{position:fixed;bottom:24px;right:24px;width:48px;height:48px;border-radius:50%;background:var(--yellow);color:var(--black);border:none;cursor:pointer;display:none;align-items:center;justify-content:center;font-size:20px;z-index:40;transition:all .3s;box-shadow:0 4px 20px rgba(0,0,0,.4)}
+.scroll-top:hover{transform:scale(1.1)}
+.scroll-top.visible{display:flex}
+
+.transcription{background:var(--black-800);border:1px solid var(--white-10);border-radius:var(--radius-l);padding:32px;margin-top:24px;max-height:500px;overflow-y:auto}
+.transcription h5{font-family:var(--font-display);font-size:16px;color:var(--yellow);margin:0 0 16px;font-weight:600}
+.transcription p,.transcription ul{font-size:14px;color:var(--white-70);line-height:1.7}
+.transcription ul{padding-left:20px}
+.transcription li{margin-bottom:4px}
+.transcription .t-section{margin-top:20px;padding-top:16px;border-top:1px solid var(--white-10)}
+.transcription .t-section h6{font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--yellow);margin:0 0 8px}
+
+@media(max-width:768px){
+ .hero{min-height:auto;padding:100px 0 60px}
+ .hero .big-num{display:none}
+ .sec{padding:60px 0}
+ .case-card{padding:24px}
+ .case-facts{grid-template-columns:1fr}
+ .hero-buttons{flex-direction:column}
+ .btn{width:100%;justify-content:center}
+ nav.links{display:none}
+ .habits{grid-template-columns:1fr}
+ .card-grid{grid-template-columns:1fr}
+ .photo-grid{grid-template-columns:1fr}
+ .analysis-table{display:block;overflow-x:auto}
+}
+
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+</style>
+
+<svg style="display:none">
+ <symbol id="i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12l7 7 7-7"/></symbol>
+ <symbol id="i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></symbol>
+ <symbol id="i-arrow-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
+</svg>
+</head>
+<body>
+
+<header class="top">
+ <div class="wrap">
+  <a class="brand" href="#inicio">
+   <div class="brand-text">
+    <b>Darío Navarro<span class="dot" style="color:var(--yellow);animation:pulse-dot 1.4s ease-in-out infinite">_</span></b>
+    <span>Clases IA</span>
+   </div>
+  </a>
+  <nav class="links">
+   <a href="#inicio">Inicio</a>
+   <a href="#marco">Marco</a>
+   <a href="#caso">Caso</a>
+   <a href="#auto">Transcripción</a>
+   <a href="#analisis">Análisis</a>
+   <a href="#fuentes">Fuentes</a>
+   <a href="#esquema">Esquema</a>
+  </nav>
+ </div>
+</header>
+
+<main id="inicio">
+<section class="hero">
+ <div class="big-num">IA</div>
+ <div class="wrap">
+  <div class="hero-content">
+   <span class="overline">Taller práctico · Material para alumnos</span>
+   <h1>Elaboración de recursos con colaboración de <em>inteligencia artificial</em></h1>
+   <p class="lead">Un caso real, una condena revertida y un flujo de trabajo para reconstruir cómo habría podido atacarse esa sentencia: transcribir, detectar agravios, buscar fuentes y armar el esquema del recurso. El criterio estratégico es siempre tuyo.</p>
+   <div class="hero-buttons">
+    <a class="btn btn-primary" href="#marco">Ir a la clase <svg width="18" height="18"><use href="#i-down"/></svg></a>
+   </div>
+   <div class="hero-meta">
+    <span class="chip">08 · 12 · 2026</span>
+    <span class="chip">DARIONAVARRO.IA</span>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="marco">
+ <div class="wrap">
+  <div class="sec-head reveal">
+   <div class="num">Sección 01 · Marco</div>
+   <h2>Tres modos de trabajar con IA y <em>cuatro</em> hábitos para hacerlo bien</h2>
+   <p class="lead">Antes del caso, el marco de la fluidez en IA. Cada paso de la clase usa una modalidad distinta; en cada uno vas a ver qué parte delegás y qué parte no.</p>
+  </div>
+  <div class="card-grid reveal">
+   <div class="card">
+    <div class="card-icon">⚡</div>
+    <div class="card-tag">Modo 01</div>
+    <h3>Automatización</h3>
+    <p>Le pedís a la IA que haga una tarea completa y vos revisás el resultado. Ejemplo: transcribir una resolución manuscrita.</p>
+   </div>
+   <div class="card">
+    <div class="card-icon">🔍</div>
+    <div class="card-tag">Modo 02</div>
+    <h3>Augmentación</h3>
+    <p>Trabajás junto con la IA, cada uno aporta su parte. Ejemplo: vos señalás los agravios y la IA busca precedentes.</p>
+   </div>
+   <div class="card">
+    <div class="card-icon">🧠</div>
+    <div class="card-tag">Modo 03</div>
+    <h3>Agencia</h3>
+    <p>Le das a la IA un objetivo y ella decide los pasos. Ejemplo: "armá un esquema de recurso con estos agravios y fuentes".</p>
+   </div>
+  </div>
+  <div class="habits reveal">
+   <div class="habit"><span class="habit-num">D</span><div class="habit-text">Delegación<span>¿Qué le pido a la IA y qué hago yo?</span></div></div>
+   <div class="habit"><span class="habit-num">D</span><div class="habit-text">Descripción<span>¿Le expliqué bien lo que necesito?</span></div></div>
+   <div class="habit"><span class="habit-num">D</span><div class="habit-text">Discernimiento<span>¿Revisé con criterio lo que me devolvió?</span></div></div>
+   <div class="habit"><span class="habit-num">D</span><div class="habit-text">Diligencia<span>¿Verifiqué fuentes y datos?</span></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec sec-alt" id="caso">
+ <div class="wrap">
+  <div class="sec-head reveal">
+   <div class="num">Sección 02 · El caso</div>
+   <h2>Un caso real para <em>practicar</em></h2>
+   <p class="lead">Trabajamos con una condena de la Cámara Primera de Resistencia, Chaco. Los datos personales están anonimizados.</p>
+  </div>
+  <div class="case-card reveal">
+   <h3>Condena a N.N.B — Abandono de persona seguido de muerte</h3>
+   <p class="lead" style="color:var(--white-70)">La condena fue de 10 años de prisión efectiva. El fiscal había pedido perpetua. La sentencia fue luego anulada por el Superior Tribunal de Justicia del Chaco mediante recurso de revisión.</p>
+   <div class="case-facts">
+    <div class="fact"><div class="fact-label">Imputada</div><div class="fact-value">N.N.B — 18 años de edad</div></div>
+    <div class="fact"><div class="fact-label">Delito</div><div class="fact-value">Abandono de persona seguido de muerte (art. 106 CP)</div></div>
+    <div class="fact"><div class="fact-label">Condena</div><div class="fact-value">10 años de prisión efectiva</div></div>
+    <div class="fact"><div class="fact-label">Co-imputado</div><div class="fact-value">G.A.R — Homicidio + abuso sexual agravado — 30 años</div></div>
+    <div class="fact"><div class="fact-label">Víctima</div><div class="fact-value">M.E.B — 1 año y 8 meses — hijo de la imputada</div></div>
+    <div class="fact"><div class="fact-label">Resultado posterior</div><div class="fact-value">STJ Chaco anuló la condena y absolvió (revisión, 30/09/2022)</div></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="auto">
+ <div class="wrap">
+  <div class="sec-head reveal">
+   <div class="num">Sección 03 · Automatización</div>
+   <h2>Del papel al <em>esquema de trabajo</em></h2>
+   <p class="lead">La IA automatiza una tarea —transcribir— y vos solo revisás el resultado. Esa síntesis queda como parámetro para los pasos siguientes.</p>
+  </div>
+  <div class="photo-grid reveal">
+   <div class="photo-card" onclick="openLightbox('img/nota1.jpg')">
+    <img src="img/nota1.jpg" alt="Notas manuscritas del resumen de sentencia — página 1" loading="lazy">
+    <div class="photo-label">Página 1 — Clic para ampliar</div>
+   </div>
+   <div class="photo-card" onclick="openLightbox('img/nota2.jpg')">
+    <img src="img/nota2.jpg" alt="Notas manuscritas del resumen de sentencia — página 2" loading="lazy">
+    <div class="photo-label">Página 2 — Clic para ampliar</div>
+   </div>
+  </div>
+  <div class="transcription reveal">
+   <h5>Resultado de la transcripción con IA</h5>
+   <div class="t-section"><h6>Sentencia</h6>
+    <ul>
+     <li>Condena a N.N.B a 10 años prisión efectiva</li>
+     <li>Abandono de persona seguido de muerte</li>
+     <li>Fiscal había pedido perpetua</li>
+     <li>Defendida → 18 años de edad</li>
+     <li>Imputado G.A.R → Homicidio simple en concurso real con abuso sexual con acceso carnal agravado y reiterado → 30 años</li>
+     <li>Murió M.E.B (1 año y 8 meses) — hijo de la imputada</li>
+     <li>Golpe a mano abierta en tórax y torso</li>
+    </ul>
+   </div>
+   <div class="t-section"><h6>Informe psicológico N.N.B</h6>
+    <ul>
+     <li>Fecha: 10/11/2015</li>
+     <li>"Desconsuelo, con alto monto de angustia"</li>
+     <li>Impotencia y vulnerabilidad psíquica</li>
+     <li>Declaró temor del hijo hacia G.A.R</li>
+     <li>Modalidad discursiva clara, espontánea y afectiva</li>
+     <li>Shock por muerte y posibilidad de abuso</li>
+     <li><strong>NO HAY INDICADORES DE SIMULACIÓN</strong></li>
+    </ul>
+   </div>
+   <div class="t-section"><h6>Testimonio psicóloga</h6>
+    <ul><li>N.N.B había llevado a su hijo a la salita por moretones → le hicieron estudios</li></ul>
+   </div>
+   <div class="t-section"><h6>Hermano de G.A.R</h6>
+    <ul>
+     <li>10 A.M. en la chacra — G.A.R con niño bajo una sombra</li>
+     <li>N.N.B se había ido a amasar a un galpón</li>
+     <li>Vio cómo G.A.R le pegaba al niño</li>
+     <li>La señora lo vio y salió corriendo</li>
+     <li>Lo alzaron y fueron al pueblo</li>
+     <li>Madre y/o padre le solían pegar</li>
+    </ul>
+   </div>
+   <div class="t-section"><h6>Otro hermano</h6>
+    <ul>
+     <li>Dos semanas antes había visto golpeado al bebé</li>
+     <li>Su mamá dijo que lo lleven al hospital</li>
+     <li>Ante preguntas por un chichón, dijo que se había caído de la cama</li>
+    </ul>
+   </div>
+   <div class="t-section"><h6>Médicos</h6>
+    <ul><li>La madre tuvo que haber notado lesiones de abuso al higienizarlo</li></ul>
+   </div>
+   <div class="t-section"><h6>Declaración N.N.B</h6>
+    <ul>
+     <li>En 2015 G. cambió</li>
+     <li>Obligaba a relaciones sexuales y amenazaba con abusar de su hijo si no accedía</li>
+     <li>No notó lesiones al bañarlo</li>
+     <li>Denuncia amenazas de muerte contra ella y su hijo</li>
+     <li>No la dejaba relacionarse con otros</li>
+     <li>Cuando ocurrieron hechos estaba amasando torta frita → única comida</li>
+     <li>Niega haberle dado masa cruda</li>
+     <li>Médicos: no se notó ninguna obstrucción</li>
+    </ul>
+   </div>
+   <div class="t-section"><h6>Evaluación de la conducta de N.N.B (sentencia)</h6>
+    <ul>
+     <li>"Decidió dejar a su hijo indefenso para hacer tortas fritas"</li>
+     <li>Ella misma dijo que su hijo le tenía temor a G.A.R</li>
+     <li>Sabía que G.A.R había golpeado a su hijo por motivos banales</li>
+     <li>Testigos y N.N.B señalaron que G.A.R era celoso y agresivo</li>
+    </ul>
+   </div>
+   <div class="t-section"><h6>Conclusión de la sentencia</h6>
+    <ul>
+     <li>"N.N.B debió respetar aun de forma instintiva un deber de protección hacia su hijo"</li>
+     <li>"Abandonó a su suerte a su hijo → no resultan suficientes amenazas que dijo sufrir para no cuidar a su hijo"</li>
+     <li>"Permitió que G.A.R pueda agredir a su hijo"</li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="sec sec-alt" id="analisis">
+ <div class="wrap">
+  <div class="sec-head reveal">
+   <div class="num">Sección 04 · Augmentación</div>
+   <h2>Resultado del <em>análisis</em></h2>
+   <p class="lead">La IA analiza la síntesis y detecta posibles agravios. Vos validás cada uno con criterio profesional.</p>
+  </div>
+
+  <div class="prompt-block open reveal" id="prompt-csjn">
+   <div class="prompt-header" onclick="toggleBlock(this.parentElement)">
+    <span class="prompt-tag">Prompt</span>
+    <h4>Análisis de agravios — Corte Suprema de Justicia de la Nación</h4>
+    <button class="prompt-toggle"><svg width="20" height="20"><use href="#i-chevron"/></svg></button>
+   </div>
+   <div class="prompt-body">
+    <div class="prompt-desc">
+     <h5>Estructura del prompt</h5>
+     <ul>
+      <li><strong>Rol:</strong> Abogado penalista especializado en recursos de casación e inconstitucionalidad.</li>
+      <li><strong>Contexto:</strong> Se proporciona la síntesis de la sentencia como input.</li>
+      <li><strong>Tarea:</strong> Identificar agravios categorizados: errores en valoración de prueba, aplicación incorrecta de norma, falta de fundamentación, omisión de pronunciamiento, violación de garantías procesales y ausencia de perspectiva de género.</li>
+      <li><strong>Formato de salida:</strong> Tablas con columnas: Agravio, Dónde se verifica, Argumento a invocar, Solidez.</li>
+      <li><strong>Restricciones:</strong> No inventar datos; señalar cuándo la síntesis es insuficiente; advertir límites del análisis.</li>
+     </ul>
+    </div>
+    <div class="prompt-text-wrap">
+     <button class="copy-btn" onclick="copyPrompt(this)">Copiar</button>
+     <div class="prompt-text">Actuá como un abogado penalista argentino especializado en recursos de casación e inconstitucionalidad, con experiencia en perspectiva de género.
+
+Te paso la síntesis de una sentencia condenatoria. Tu tarea es:
+
+1. Identificar los posibles agravios de la condena, organizados en las siguientes categorías:
+   A) Errores en la valoración de la prueba
+   B) Aplicación incorrecta o falta de norma aplicable
+   C) Falta o defecto de fundamentación
+   D) Omisión de pronunciamiento
+   E) Violación de garantías procesales
+   F) Ausencia de perspectiva de género
+
+2. Para cada agravio, completá una tabla con estas columnas:
+   - Agravio
+   - Dónde se verifica en la síntesis
+   - Argumento que invocaría
+   - Solidez (Fuerte / Depende / Débil)
+
+3. Al final, indicá:
+   - Cuál es la tesis defensiva que mejor se sostiene
+   - Qué información adicional necesitarías para confirmar los agravios
+   - Qué agravios no incluirías y por qué
+
+Restricciones:
+- No inventes datos que no estén en la síntesis
+- Si la información es insuficiente, señalalo expresamente
+- Advertí los límites de tu análisis
+
+SÍNTESIS DE LA SENTENCIA:
+[Pegá aquí la transcripción de las notas manuscritas]</div>
+    </div>
+   </div>
+  </div>
+
+  <div class="prompt-block reveal" id="prompt-cidh">
+   <div class="prompt-header" onclick="toggleBlock(this.parentElement)">
+    <span class="prompt-tag">Prompt</span>
+    <h4>Búsqueda de fuentes — Corte Interamericana de Derechos Humanos</h4>
+    <button class="prompt-toggle"><svg width="20" height="20"><use href="#i-chevron"/></svg></button>
+   </div>
+   <div class="prompt-body">
+    <div class="prompt-desc">
+     <h5>Estructura del prompt</h5>
+     <ul>
+      <li><strong>Rol:</strong> Investigador jurídico especializado en el Sistema Interamericano de Derechos Humanos.</li>
+      <li><strong>Contexto:</strong> Se proporciona el análisis de agravios y se pide buscar sentencias de la Corte IDH relevantes.</li>
+      <li><strong>Tarea:</strong> Identificar sentencias de la Corte IDH con párrafos específicos que soporten los agravios, especialmente en materia de estereotipos de género, fundamentación y presunción de inocencia.</li>
+      <li><strong>Formato de salida:</strong> Para cada fuente: nombre del caso, fecha, párrafos relevantes, vinculación con el agravio.</li>
+      <li><strong>Restricciones:</strong> Solo citar sentencias reales y verificables. Indicar si la relevancia es directa o analógica.</li>
+     </ul>
+    </div>
+    <div class="prompt-text-wrap">
+     <button class="copy-btn" onclick="copyPrompt(this)">Copiar</button>
+     <div class="prompt-text">Actuá como un investigador jurídico especializado en el Sistema Interamericano de Derechos Humanos, con experiencia en litigio estratégico y perspectiva de género.
+
+Te paso un análisis de agravios de una condena penal contra una mujer joven en contexto de violencia de género. Tu tarea es:
+
+1. Identificar sentencias de la Corte Interamericana de Derechos Humanos que respalden los siguientes argumentos:
+   - El uso de estereotipos de género (en particular, el "instinto materno") como fundamento de responsabilidad penal viola la presunción de inocencia y la imparcialidad
+   - La exigencia de conductas protectoras sin evaluar las posibilidades reales de actuación
+   - La valoración fragmentaria de la prueba que toma selectivamente el relato de la imputada
+   - La falta de fundamentación al descartar amenazas y contexto de violencia
+   - La omisión de perspectiva de género en la valoración judicial
+
+2. Para cada sentencia citada, indicá:
+   - Nombre completo del caso y fecha
+   - Párrafos específicos relevantes
+   - Cómo se vincula concretamente al agravio del caso analizado
+   - Si la relevancia es directa o analógica
+
+3. Priorizá especialmente:
+   - "Manuela y otros vs. El Salvador" (02/11/2021)
+   - Otros casos sobre estereotipos en decisiones judiciales penales
+   - Casos sobre mujeres en contexto de violencia juzgadas por omisión de cuidado
+
+Restricciones:
+- Citá solo sentencias reales y verificables de la Corte IDH
+- Si un precedente es analógico y no directo, señalalo expresamente
+- No inventes citas ni párrafos
+
+ANÁLISIS DE AGRAVIOS:
+[Pegá aquí el resultado del análisis de agravios]</div>
+    </div>
+   </div>
+  </div>
+
+  <div class="analysis-block reveal" id="resultado-analisis">
+   <div class="analysis-header" onclick="toggleBlock(this.parentElement)">
+    <span class="prompt-tag" style="background:var(--yellow-20)">Resultado</span>
+    <h4>Resultado del análisis</h4>
+    <button class="prompt-toggle"><svg width="20" height="20"><use href="#i-chevron"/></svg></button>
+   </div>
+   <div class="analysis-body">
+    <p class="analysis-text">Los agravios más prometedores son el uso del "instinto materno" como fundamento de responsabilidad, la falta de análisis de las posibilidades reales de protección y la valoración fragmentaria del contexto de violencia.</p>
+
+    <h4 class="analysis-sub">Orden de <em>prioridad</em></h4>
+    <table class="analysis-table">
+     <thead><tr><th>#</th><th>Posible agravio</th><th>Solidez</th><th>Potencial</th></tr></thead>
+     <tbody>
+      <tr><td>1</td><td>Sustituir el análisis jurídico por el estereotipo de protección materna "instintiva"</td><td><span class="badge-strong">Fuerte</span></td><td>Alto si ese razonamiento sostiene la atribución de responsabilidad</td></tr>
+      <tr><td>2</td><td>Exigir una conducta protectora sin establecer qué podía hacer concretamente frente al agresor</td><td><span class="badge-strong">Fuerte</span></td><td>Alto si no se acreditaron alternativas realmente disponibles</td></tr>
+      <tr><td>3</td><td>Valorar el conocimiento de las agresiones y omitir el sometimiento que condicionaba su respuesta</td><td><span class="badge-strong">Fuerte*</span></td><td>Alto si la prueba de descargo quedó sin respuesta</td></tr>
+      <tr><td>4</td><td>Confundir incumplimiento del deber de cuidado con abandono doloso</td><td><span class="badge-dep">Depende</span></td><td>Alto si falta acreditar el elemento subjetivo</td></tr>
+      <tr><td>5</td><td>Inferir conocimiento de los abusos sin suficiente explicación médica y temporal</td><td><span class="badge-dep">Depende</span></td><td>Relevante si esas inferencias fueron determinantes</td></tr>
+      <tr><td>6</td><td>Defensa ineficaz y privación del derecho a recurrir</td><td><span class="badge-dep">Depende</span></td><td>Muy relevante si se acredita</td></tr>
+     </tbody>
+    </table>
+
+    <div class="analysis-quote">La tesis defensiva que mejor se sostiene: <strong>el deber materno de cuidado no permite presumir un abandono doloso ni una capacidad ilimitada para impedir la violencia; ambos extremos requieren prueba y una valoración del contexto concreto de coerción.</strong></div>
+
+    <h4 class="analysis-sub">A) Errores en la <em>valoración de la prueba</em></h4>
+    <table class="analysis-table">
+     <thead><tr><th>Agravio</th><th>Dónde se verifica</th><th>Argumento</th><th>Solidez</th></tr></thead>
+     <tbody>
+      <tr><td><strong>A.1.</strong> Valoración fragmentaria de la violencia y las amenazas</td><td>Se usa que ella conocía el temor del niño. Simultáneamente, constan amenazas de muerte, coerción sexual y aislamiento.</td><td>El conocimiento del peligro debe valorarse junto con las condiciones para enfrentarlo.</td><td><span class="badge-strong">Fuerte</span></td></tr>
+      <tr><td><strong>A.2.</strong> Insuficiente ponderación de conductas de cuidado y auxilio</td><td>La psicóloga refiere que había llevado al niño a la salita. El testigo señala que salió corriendo al advertir la agresión.</td><td>Esas conductas son relevantes para contrastar la hipótesis de desentendimiento consciente.</td><td><span class="badge-dep">Depende</span></td></tr>
+      <tr><td><strong>A.3.</strong> Inferencia insuficiente sobre el conocimiento de los abusos</td><td>"La madre tuvo que haber notado lesiones de abuso al higienizarlo"</td><td>Debe precisarse qué lesiones existían, si eran visibles y si una persona sin formación médica podía identificarlas.</td><td><span class="badge-dep">Depende</span></td></tr>
+     </tbody>
+    </table>
+
+    <h4 class="analysis-sub">B) Aplicación incorrecta o falta de <em>norma aplicable</em></h4>
+    <table class="analysis-table">
+     <thead><tr><th>Agravio</th><th>Dónde se verifica</th><th>Argumento</th><th>Solidez</th></tr></thead>
+     <tbody>
+      <tr><td><strong>B.1.</strong> Convertir el deber de cuidado en responsabilidad automática</td><td>"Decidió dejar a su hijo indefenso para hacer tortas fritas"</td><td>La sentencia debe individualizar la conducta exigida y su posibilidad concreta.</td><td><span class="badge-strong">Fuerte</span></td></tr>
+      <tr><td><strong>B.2.</strong> Confundir negligencia con abandono doloso</td><td>Pasa de "sabía que GAR había golpeado" a "abandonó a su suerte"</td><td>El abandono exige acreditar dolo. No alcanza con afirmar que debió prever mejor.</td><td><span class="badge-dep">Depende</span></td></tr>
+      <tr><td><strong>B.3.</strong> Descartar amenazas sin examinar efecto eximente</td><td>"No resultan suficientes amenazas que dijo sufrir"</td><td>Corresponde analizar art. 34 inc. 2 CP.</td><td><span class="badge-strong">Fuerte</span></td></tr>
+     </tbody>
+    </table>
+
+    <h4 class="analysis-sub">C) Falta o defecto de <em>fundamentación</em></h4>
+    <table class="analysis-table">
+     <thead><tr><th>Agravio</th><th>Dónde se verifica</th><th>Argumento</th><th>Solidez</th></tr></thead>
+     <tbody>
+      <tr><td><strong>C.1.</strong> Fundamentación aparente al rechazar el contexto de coerción</td><td>"No resultan suficientes" las amenazas</td><td>Debe explicarse por qué las amenazas no condicionaron su actuación.</td><td><span class="badge-strong">Fuerte</span></td></tr>
+      <tr><td><strong>C.2.</strong> Falta de explicación del vínculo omisión–muerte</td><td>"Permitió que GAR pueda agredir"</td><td>Debe delimitarse qué omisión se le atribuye y cómo se conecta con el resultado mortal.</td><td><span class="badge-dep">Depende</span></td></tr>
+     </tbody>
+    </table>
+
+    <h4 class="analysis-sub">E) Violación de <em>garantías procesales</em></h4>
+    <table class="analysis-table">
+     <thead><tr><th>Agravio</th><th>Dónde se verifica</th><th>Argumento</th><th>Solidez</th></tr></thead>
+     <tbody>
+      <tr><td><strong>E.1.</strong> Afectación de la presunción de inocencia por razonamiento estereotipado</td><td>La protección "instintiva" se usa para fundamentar el reproche</td><td>Si el estereotipo completa lo que la prueba no acredita, se afecta la presunción de inocencia.</td><td><span class="badge-strong">Fuerte</span></td></tr>
+     </tbody>
+    </table>
+
+    <h4 class="analysis-sub">F) Ausencia de <em>perspectiva de género</em></h4>
+    <table class="analysis-table">
+     <thead><tr><th>Agravio</th><th>Dónde se verifica</th><th>Argumento</th><th>Solidez</th></tr></thead>
+     <tbody>
+      <tr><td><strong>F.1.</strong> Estereotipo de maternidad como capacidad protectora ilimitada</td><td>"Debió respetar aun de forma instintiva un deber de protección"</td><td>El "instinto" no demuestra conocimiento, posibilidad de actuar ni voluntad.</td><td><span class="badge-strong">Fuerte</span></td></tr>
+      <tr><td><strong>F.2.</strong> Evaluación sin integrar violencia, edad y condiciones</td><td>18 años; coerción sexual; amenazas; aislamiento; torta frita = única comida</td><td>Esas circunstancias condicionaban su autonomía. Cocinar puede ser cuidado, no indiferencia.</td><td><span class="badge-strong">Fuerte</span></td></tr>
+     </tbody>
+    </table>
+
+    <div class="analysis-quote">Referencia clave: <strong>Corte IDH, "Manuela y otros vs. El Salvador"</strong>, 02/11/2021, párrs. 151–155: empleo del instinto maternal para suplir evidencia insuficiente. Párrs. 158–160: aplicación discriminatoria de la ley penal cuando los estereotipos determinan elementos de responsabilidad.</div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="fuentes">
+ <div class="wrap">
+  <div class="sec-head reveal">
+   <div class="num">Sección 05 · Agencia</div>
+   <h2>Fuentes y <em>precedentes</em></h2>
+   <p class="lead">La IA busca sentencias y normas que respalden los agravios detectados. Vos verificás que las citas sean reales y pertinentes.</p>
+  </div>
+  <div class="card-grid reveal">
+   <div class="card">
+    <div class="card-tag">Corte IDH</div>
+    <h3>Manuela y otros vs. El Salvador</h3>
+    <p>Sentencia de 02/11/2021. Párrs. 131–160. Examina el uso de estereotipos de género en sentencias penales, en particular el "instinto materno" como sustituto de evidencia. Vinculación directa con agravios F.1 y E.1.</p>
+   </div>
+   <div class="card">
+    <div class="card-tag">Código Penal</div>
+    <h3>Arts. 34, 106 y 107 CP</h3>
+    <p>Art. 106: abandono de persona. Art. 107: agravante por parentesco. Art. 34 inc. 2: coacción como eximente. Encuadre relevante para distinguir deber de cuidado de responsabilidad automática.</p>
+   </div>
+   <div class="card">
+    <div class="card-tag">Convención</div>
+    <h3>Belém do Pará + Ley 26.485</h3>
+    <p>Arts. 6, 7 y 9 de la Convención. Ley 26.485, art. 16 inc. i: amplitud probatoria considerando condiciones de violencia. Aplica aunque la mujer sea imputada.</p>
+   </div>
+   <div class="card">
+    <div class="card-tag">STJ Chaco</div>
+    <h3>B., N.N. s/ recurso de revisión</h3>
+    <p>STJ del Chaco, 30/09/2022. Se anuló la condena de la Cámara Primera de Resistencia del 24/11/2017. Habilitó la vía del art. 499 inc. 5 CPP Chaco. Absolvió por mayoría.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="sec sec-alt" id="esquema">
+ <div class="wrap">
+  <div class="sec-head reveal">
+   <div class="num">Sección 06 · Esquema del recurso</div>
+   <h2>Con agravios y fuentes en mano, <em>armá el esquema</em></h2>
+   <p class="lead">La IA arma un esquema del recurso y vos escribís el escrito. El prompt es editable: adaptalo a tu caso antes de copiarlo.</p>
+  </div>
+
+  <div class="prompt-block reveal" id="prompt-esquema">
+   <div class="prompt-header" onclick="toggleBlock(this.parentElement)">
+    <span class="prompt-tag">Prompt</span>
+    <h4>Generar esquema del recurso</h4>
+    <button class="prompt-toggle"><svg width="20" height="20"><use href="#i-chevron"/></svg></button>
+   </div>
+   <div class="prompt-body">
+    <div class="prompt-desc">
+     <h5>Estructura del prompt</h5>
+     <ul>
+      <li><strong>Rol:</strong> Abogado penalista especializado en la redacción de recursos de revisión.</li>
+      <li><strong>Contexto:</strong> Se proporciona el análisis de agravios, las fuentes identificadas y la sentencia revertida como precedente.</li>
+      <li><strong>Tarea:</strong> Armar la estructura completa del recurso: objeto, admisibilidad, antecedentes y desarrollo de cada agravio en orden de prioridad.</li>
+      <li><strong>Formato:</strong> Esquema con títulos, subtítulos, pasajes a impugnar, argumentos y frases orientadoras.</li>
+      <li><strong>Restricciones:</strong> No repetir el mismo defecto bajo distintos títulos. Verificar citas antes de incorporarlas.</li>
+     </ul>
+    </div>
+    <div class="prompt-text-wrap">
+     <button class="copy-btn" onclick="copyPrompt(this)">Copiar</button>
+     <div class="prompt-text">Actuá como un abogado penalista argentino especializado en la redacción de recursos de revisión.
+
+Te paso un análisis de agravios y las fuentes identificadas para un recurso contra una condena por abandono de persona seguido de muerte. Tu tarea es:
+
+1. Armar la ESTRUCTURA COMPLETA del recurso con este formato:
+   - Objeto: identificar la sentencia y precisar el pedido (dejar sin efecto y absolver, subsidiariamente anular)
+   - Admisibilidad: individualizar la causal procesal que habilita la revisión
+   - Antecedentes: conducta atribuida, prueba determinante, explicación defensiva y fundamentos de la condena
+   - Agravios: desarrollarlos en orden de prioridad, sin repetir el mismo defecto bajo distintos títulos
+
+2. Para cada agravio, incluí:
+   - Título claro
+   - Pasaje a impugnar (cita textual de la sentencia)
+   - Error identificado
+   - Perjuicio concreto
+   - Fuentes que lo respaldan (con párrafos específicos)
+   - Frase orientadora (para usar como guía al redactar)
+
+3. Cierre argumental:
+   - Explicar qué fundamento pierde sustento si se corrige cada error
+   - Efecto conjunto: si subsiste prueba suficiente independiente del razonamiento estereotipado
+   - Vincular el remedio con la demostración
+
+Restricciones:
+- No repetir el mismo defecto bajo distintos títulos
+- Verificar citas antes de incorporarlas
+- Distinguir entre absolución y anulación como remedios posibles
+- Reconocer los datos adversos y responderlos
+
+ANÁLISIS DE AGRAVIOS:
+[Pegá aquí el resultado del análisis]
+
+FUENTES IDENTIFICADAS:
+[Pegá aquí las fuentes y precedentes]</div>
+    </div>
+   </div>
+  </div>
+
+  <div class="esquema-block reveal" id="resultado-esquema">
+   <div class="esquema-header" onclick="toggleBlock(this.parentElement)">
+    <span class="prompt-tag" style="background:var(--yellow-20)">Resultado</span>
+    <h4>Esquema del recurso de revisión</h4>
+    <button class="prompt-toggle"><svg width="20" height="20"><use href="#i-chevron"/></svg></button>
+   </div>
+   <div class="esquema-body">
+    <p class="analysis-text">El eje del recurso sería demostrar que la condena sustituyó el examen de la responsabilidad individual por una expectativa de protección materna, sin valorar suficientemente las posibilidades reales de actuación de la imputada.</p>
+
+    <h4 class="analysis-sub">1. <em>Estructura inicial</em> del recurso</h4>
+    <p class="analysis-text"><strong>Objeto:</strong> Identificar la sentencia y precisar el pedido principal —dejarla sin efecto y absolver— y, si corresponde, el subsidiario de anulación.</p>
+    <p class="analysis-text"><strong>Admisibilidad:</strong> Individualizar la causal procesal. El precedente "BNN" habilitó la vía mediante el art. 499, inc. 5, CPP del Chaco.</p>
+    <p class="analysis-text"><strong>Antecedentes:</strong> Conducta atribuida, prueba determinante, explicación defensiva y fundamentos de la condena.</p>
+
+    <h4 class="analysis-sub">2. <em>Agravios</em> principales</h4>
+
+    <div class="agravio">
+     <h5>2.1. Utilización del "instinto materno" para fundamentar la responsabilidad penal</h5>
+     <span class="pasaje">"Debió respetar aun de forma instintiva un deber de protección hacia su hijo"</span>
+     <p><strong>Error:</strong> Utilizar una expectativa sobre la maternidad para dar por demostrados extremos que requieren prueba: qué conocía la imputada, qué podía hacer y por qué su conducta constituye el delito atribuido.</p>
+     <p><strong>Perjuicio:</strong> Permite atribuir responsabilidad sin acreditar de manera individualizada su capacidad de protección y su conducta subjetiva.</p>
+     <p><strong>Fuentes:</strong> Manuela, párrs. 151–155 y 158–160.</p>
+     <span class="frase">La condición de madre explica el deber de cuidado; no demuestra, por sí sola, que pudiera impedir la agresión ni que hubiera decidido abandonar al niño.</span>
+    </div>
+
+    <div class="agravio">
+     <h5>2.2. Exigencia de protección sin determinar las posibilidades reales de actuar</h5>
+     <span class="pasaje">"Decidió dejar a su hijo indefenso para hacer tortas fritas" / "No resultan suficientes amenazas que dijo sufrir"</span>
+     <p><strong>Error:</strong> Pasar de la existencia del deber de cuidado a la conclusión de que podía cumplirlo, sin examinar amenazas, sometimiento, aislamiento y condiciones materiales.</p>
+     <p><strong>Perjuicio:</strong> Se le reprocha no haber realizado una conducta cuya disponibilidad y eficacia no aparecen justificadas.</p>
+     <p><strong>Fuentes:</strong> Manuela, párrs. 144 y 153; art. 34 inc. 2 CP.</p>
+     <span class="frase">La sentencia debía explicar qué alternativa concreta tenía disponible frente al agresor y por qué podía ejecutarla en esas circunstancias.</span>
+    </div>
+
+    <div class="agravio">
+     <h5>2.3. Valoración fragmentaria del relato y de la prueba de descargo</h5>
+     <p><strong>Error:</strong> Aceptar los segmentos del relato que acreditan conocimiento del peligro y descartar, sin justificación suficiente, los que explican las dificultades para enfrentarlo.</p>
+     <p><strong>Perjuicio:</strong> Una selección incompleta puede transformar el conocimiento del riesgo en prueba de abandono consciente y excluir una hipótesis defensiva compatible con el descargo.</p>
+     <p><strong>Fuentes:</strong> Manuela, párrs. 135–140, 146 y 149.</p>
+     <span class="frase">El conocimiento del peligro debía valorarse junto con las condiciones en las que ella podía responder a ese peligro.</span>
+    </div>
+
+    <div class="agravio">
+     <h5>2.4. Inferencia insuficientemente fundada sobre el conocimiento de los abusos</h5>
+     <span class="pasaje">"La madre tuvo que haber notado lesiones de abuso al higienizarlo"</span>
+     <p><strong>Error:</strong> Inferir conocimiento previo a partir de lesiones cuya visibilidad, antigüedad y significado para una persona sin formación médica deben establecerse.</p>
+     <p><strong>Fuentes:</strong> Manuela, párrs. 132, 149 y 151–153.</p>
+     <span class="frase">Que una lesión fuera identificada en la autopsia no demuestra, por sí solo, que ella pudiera advertirla e interpretar su origen antes del hecho.</span>
+    </div>
+
+    <div class="agravio">
+     <h5>2.5. Falta de fundamentación del abandono doloso</h5>
+     <span class="pasaje">"Abandonó a su suerte" / "Permitió que GAR pueda agredir a su hijo"</span>
+     <p><strong>Error:</strong> Si el fallo se limita a afirmar que debía vigilar o proteger mejor, falta explicar por qué lo acreditado configura abandono doloso y no incumplimiento del cuidado.</p>
+     <p><strong>Fuentes:</strong> Manuela, párrs. 132, 149 y 151–155.</p>
+     <span class="frase">La sentencia debía explicar por qué esos hechos acreditaban un abandono consciente, además de mostrar que existía un peligro conocido.</span>
+    </div>
+
+    <div class="agravio">
+     <h5>2.6. Insuficiente explicación de la atribución del resultado mortal</h5>
+     <span class="pasaje">"Permitió que GAR pueda agredir a su hijo"</span>
+     <p><strong>Error:</strong> No individualizar qué conducta omitió, cuándo podía realizarla y cómo se vincula esa omisión con el resultado mortal.</p>
+     <p><strong>Fuentes:</strong> Manuela, párrs. 148–152.</p>
+     <span class="frase">La sentencia debía explicar cómo la conducta que le exigía podía incidir en la evitación del resultado, según la secuencia probada.</span>
+    </div>
+
+    <h4 class="analysis-sub">4. <em>Cierre</em> argumental</h4>
+    <p class="analysis-text">Para cerrar cada agravio, explicar qué fundamento de la condena pierde sustento si se corrige el error. Después, abordar su efecto conjunto: si subsiste prueba suficiente e independiente del razonamiento estereotipado, o si las deficiencias impiden sostener la responsabilidad.</p>
+    <p class="analysis-text">En el petitorio, vincular el remedio con esa demostración: la absolución requiere fundamentar por qué corresponde resolver favorablemente el fondo.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="closing" id="cierre">
+ <div class="wrap reveal">
+  <div class="overline" style="margin-bottom:16px">Cierre</div>
+  <h2>El criterio estratégico <em>es siempre tuyo</em></h2>
+  <p class="lead">La IA es una herramienta. El juicio profesional, la verificación de fuentes y la responsabilidad sobre el escrito son del abogado.</p>
+  <div style="margin-top:40px">
+   <span class="logo logo-lg" style="font-size:20px">Darío Navarro<span class="dot" style="color:var(--yellow);animation:pulse-dot 1.4s ease-in-out infinite">_</span></span>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <span>Material de clase · DARIONAVARRO.IA</span>
+  <span>Verificá siempre las fuentes oficiales y el legajo antes de citar.</span>
+ </div>
+</footer>
+
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+ <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
+ <img id="lightbox-img" src="" alt="Imagen ampliada">
+</div>
+
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+ <svg width="20" height="20"><use href="#i-arrow-up"/></svg>
+</button>
+
+<script>
+const obs=new IntersectionObserver(e=>{e.forEach(e=>{e.isIntersecting&&(e.target.classList.add('visible'),obs.unobserve(e.target))})},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+const sections=document.querySelectorAll('section[id]');
+const navLinks=document.querySelectorAll('nav.links a');
+function updateNav(){let c='';sections.forEach(s=>{if(window.scrollY>=s.offsetTop-100)c=s.id});navLinks.forEach(a=>{a.classList.toggle('on',a.getAttribute('href')==='#'+c)})}
+window.addEventListener('scroll',updateNav);updateNav();
+
+window.addEventListener('scroll',()=>{document.getElementById('scrollTop').classList.toggle('visible',window.scrollY>400)});
+
+function toggleBlock(el){el.classList.toggle('open')}
+
+function copyPrompt(btn){const t=btn.parentElement.querySelector('.prompt-text').textContent;navigator.clipboard.writeText(t).then(()=>{btn.textContent='¡Copiado!';btn.classList.add('copied');setTimeout(()=>{btn.textContent='Copiar';btn.classList.remove('copied')},2000)})}
+
+function openLightbox(src){document.getElementById('lightbox-img').src=src;document.getElementById('lightbox').classList.add('open');document.body.style.overflow='hidden'}
+function closeLightbox(){document.getElementById('lightbox').classList.remove('open');document.body.style.overflow=''}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLightbox()});
+</script>
+</body>
+</html>
